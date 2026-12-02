@@ -1,4 +1,4 @@
-;;; evil-matchit-sd.el --- evil-matchit SDK -*- lexical-binding: t; -*-
+;;; evil-matchit-sdk.el --- evil-matchit SDK -*- lexical-binding: t; -*-
 
 ;; Copyright (C) 2014-2026 Chen Bin
 
@@ -163,13 +163,13 @@ If font-face-under-cursor is NOT nil, the quoted string is being processed."
   "At the beginning of function definition."
   (let ((e (line-end-position))
         (b (line-beginning-position))
-       defun-p)
+        defun-p)
     (save-excursion
       (goto-char b)
       (while (and (< (point) e)
                   (not (setq defun-p
                              (evilmi-sdk-font-p (point)
-                                                   '(font-lock-function-name-face)))))
+                                                '(font-lock-function-name-face)))))
         (forward-word)))
     defun-p))
 
@@ -427,7 +427,7 @@ is-function-exit-point could be unknown status."
       (goto-char begin)
       (while (search-forward keyword end t)
         (when (not (evilmi-sdk-font-p (point)
-                                         evilmi-ignored-fonts))
+                                      evilmi-ignored-fonts))
           (setq rlt keyword))))
     rlt))
 
