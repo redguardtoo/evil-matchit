@@ -91,7 +91,7 @@ If it's t, use simple jump.")
   "Special handling of character CH for `python-mode'."
   (cond
    ((and (not evilmi-always-simple-jump)
-         (memq major-mode '(python-mode))
+         (memq major-mode '(python-mode python-ts-mode))
          ;; in evil-visual-state, (point) could equal to (line-end-position)
          (>= (point) (1- (line-end-position))))
     ;; handle follow python code,

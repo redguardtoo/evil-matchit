@@ -4,7 +4,7 @@
 
 ;; Author: Chen Bin <chenbin.sh@gmail.com>
 ;; URL: http://github.com/redguardtoo/evil-matchit
-;; Version: 5.0.1
+;; Version: 5.0.2
 ;; Keywords: matchit vim evil
 ;; Package-Requires: ((emacs "27.1"))
 ;;
@@ -352,7 +352,7 @@ If IS-INNER is t, the region is inner text object."
 
       ;; for inner text object, backward a line at the end
       ;; but in python-mode, last line is also code line
-      (when (and is-inner (not (eq major-mode 'python-mode)))
+      (when (and is-inner (not (memq major-mode '(python-mode python-ts-mode))))
         (goto-char e)
         (forward-line -1)
         (setq e (line-end-position))))
@@ -381,7 +381,7 @@ If IS-INNER is t, the region is inner text object."
 (defun evilmi-version()
   "Print version."
   (interactive)
-  (message "5.0.1"))
+  (message "5.0.2"))
 
 ;; initialize evilmi-plugins only once
 (evilmi-init-plugins)
