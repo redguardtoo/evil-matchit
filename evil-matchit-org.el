@@ -47,16 +47,11 @@ Sub-match is the match defined between '\\(' and '\\)' in regular expression.")
 (defvar evilmi-org-match-tags
   '((("begin_src") () ("end_src") "MONOGAMY")
     (("begin_example") () ("end_example") "MONOGAMY")
-    (("begin_html") () ("end_html") "MONOGAMY")
     (("begin_quote") () ("end_quote") "MONOGAMY")
     (("begin_export") () ("end_export") "MONOGAMY")
     (("begin_verse") () ("end_verse") "MONOGAMY")
     (("begin_center") () ("end_center") "MONOGAMY")
-    (("begin_comment") () ("end_comment") "MONOGAMY")
-    (("begin_export") () ("end_export") "MONOGAMY")
-    (("begin_justifyleft") () ("end_justifyleft") "MONOGAMY")
-    (("begin_justifyright") () ("end_justifyright") "MONOGAMY")
-    (("results") () ("end") "MONOGAMY"))
+    (("begin_comment") () ("end_comment") "MONOGAMY"))
   "Match tags in org file.")
 
 (defun evilmi--get-embedded-language-major-mode ()
@@ -85,7 +80,7 @@ Sub-match is the match defined between '\\(' and '\\)' in regular expression.")
   "Jump to the matching tag using INFO and NUM."
   (cond
    ((eq info 'code-snippet)
-    (let* (idea-dest
+    (let* (dest
            jumped
            code-snippet-info
            (lang-f (evilmi--get-embedded-language-major-mode))
@@ -95,10 +90,10 @@ Sub-match is the match defined between '\\(' and '\\)' in regular expression.")
          (lambda (elem)
            (setq code-snippet-info (funcall (nth 0 elem)))
            (when (and code-snippet-info (not jumped))
-             (when (setq ideal-dest (funcall (nth 1 elem) code-snippet-info num))
+             (when (setq dest (funcall (nth 1 elem) code-snippet-info num))
                ;; jump only once if the jump is successful
                (setq jumped t)))
-           idea-dest)
+           dest)
          plugin))))
    (t
     (evilmi-sdk-jump info

@@ -99,7 +99,7 @@ Some modes can be toggle on/off in the hook."
   (let* ((jump-rules (plist-get evilmi-plugins major-mode))
          rlt
          jumped
-         ideal-dest
+         dest
          get-tag-fn
          jump-tag-fn)
 
@@ -128,7 +128,7 @@ Some modes can be toggle on/off in the hook."
           (cond
            (get-tag-fn
             ;; pass the result of non-nil get-tag-fn into jump-tag-fn
-            (setq ideal-dest (funcall jump-tag-fn rlt num))
+            (setq dest (funcall jump-tag-fn rlt num))
             ;; jump only once if the jump is successful
             (setq jumped t))
            (t
@@ -143,26 +143,26 @@ Some modes can be toggle on/off in the hook."
                ((eq point-before-jump point-after-jump)
                 (setq jumped nil))
                (t
-                (setq ideal-dest point-after-jump)
+                (setq dest point-after-jump)
                 (setq jumped t)))))))
 
         (when (and evilmi-debug rlt)
-          (message "rlt=%s rule=%s p=%s jumped=%s idea-dest=%s"
+          (message "rlt=%s rule=%s p=%s jumped=%s dest=%s"
                    rlt
                    rule
                    (point)
                    jumped
-                   ideal-dest))))
+                   dest))))
 
     ;; give `evilmi-sdk-simple-jump' a second chance
     (unless jumped
       (if func (funcall func (list (point))))
       (evilmi-sdk-simple-jump)
-      (setq ideal-dest (point)))
+      (setq dest (point)))
 
-    (if evilmi-debug (message "evilmi-jump-items-internal returned: %s" ideal-dest))
+    (if evilmi-debug (message "evilmi-jump-items-internal returned: %s" dest))
     (run-hook-with-args 'evilmi-jump-hook nil)
-    ideal-dest))
+    dest))
 
 ;;;###autoload
 (defun evilmi-jump-items-native (&optional num)
@@ -337,10 +337,10 @@ If APPEND-P is t, new plugin rule is appended into existing rules."
 (defun evilmi--region-to-select-or-delete (num &optional is-inner)
   "Get NUM region(s) to select or delete.
 If IS-INNER is t, the region is inner text object."
-  (let* (ideal-dest b e)
+  (let* (dest b e)
     (save-excursion
-      (setq ideal-dest (evilmi-jump-items-internal num #'evilmi--push-mark))
-      (if ideal-dest (goto-char ideal-dest))
+      (setq dest (evilmi-jump-items-internal num #'evilmi--push-mark))
+      (if dest (goto-char dest))
       (setq b (region-beginning))
       (setq e (region-end))
       (goto-char b)
