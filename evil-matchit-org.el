@@ -56,7 +56,10 @@ Sub-match is the match defined between '\\(' and '\\)' in regular expression.")
 
 (defun evilmi--get-embedded-language-major-mode ()
   "Get major of embedded snippet."
-  (let* ((lang (org-element-property :language (org-element-at-point))))
+  (let* ((element (org-element-at-point))
+         (type (org-element-type element))
+         (lang (and (eq type 'src-block)
+                    (org-element-property :language element))))
     (when lang
       (cond
        ((string= lang "elisp")
