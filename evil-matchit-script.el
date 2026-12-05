@@ -49,7 +49,7 @@
     ("^.*[ \t]\\(do\\)[ \t]|[a-z0-9A-Z,|]+|$" 1)))
 
 (defvar evilmi-script-ignore-pattern
-  "^[ \t\]*if .* end[ \t]*$"
+  "^[ \t]*if .* end[ \t]*$"
   "Ignore the lines matching this pattern.")
 
 ;;;###autoload
