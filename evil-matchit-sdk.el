@@ -71,7 +71,7 @@ Sub-match is defined between '\\(' and '\\)' in regular expression.")
   (char-after position))
 
 (defun evilmi-sdk-character-count-even-p (ch str)
-  "Count if character ch in STR."
+  "Count if character CH is inside STR."
   (let* ((i 0)
          (cnt 0)
          (len (length str)))
@@ -318,6 +318,7 @@ If IS-FORWARD is t, jump forward; or else jump backward."
       (evilmi-sdk-tweak-selected-region ff jump-forward))))
 
 (defun evilmi-sdk-strictly-type-p (crt orig)
+  "Test if CRT or ORIG is monogamy."
   (or (evilmi-sdk-monogamy-p crt) (evilmi-sdk-monogamy-p orig)))
 
 (defun evilmi-sdk-tags-matched-p (level orig-tag-info cur-tag-info match-tags)
