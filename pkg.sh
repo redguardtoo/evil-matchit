@@ -1,6 +1,6 @@
 #!/bin/bash
 name=evil-matchit
-version=5.0.5
+version=5.0.6
 pkg=$name-$version
 mkdir $pkg
 cp README.org $pkg

@@ -72,7 +72,6 @@ Sub-match is the match defined between '\\(' and '\\)' in regular expression.")
   "Get current tag in org file."
   (let* ((rlt (evilmi-sdk-get-tag evilmi-org-match-tags
                                   evilmi-org-extract-keyword-howtos)))
-    ;; evilmi-org-jump knows what -1 means
     (unless rlt (setq rlt 'code-snippet))
     rlt))
 

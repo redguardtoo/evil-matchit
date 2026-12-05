@@ -4,7 +4,7 @@
 
 ;; Author: Chen Bin <chenbin.sh@gmail.com>
 ;; URL: http://github.com/redguardtoo/evil-matchit
-;; Version: 5.0.5
+;; Version: 5.0.6
 ;; Keywords: matchit vim evil
 ;; Package-Requires: ((emacs "28.1"))
 ;;
@@ -385,7 +385,7 @@ If IS-INNER is t, the region is inner text object."
 (defun evilmi-version()
   "Print version."
   (interactive)
-  (message "5.0.5"))
+  (message "5.0.6"))
 
 ;; initialize evilmi-plugins only once
 (evilmi-init-plugins)
