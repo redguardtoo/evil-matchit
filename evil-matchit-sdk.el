@@ -502,7 +502,7 @@ after calling this function."
          (cur-line (evilmi-sdk-curline))
          keyword
          found
-         ideal-dest)
+         dest)
 
     (if evilmi-debug (message "evilmi-sdk-jump called => info=%s (point)=%s" info (point)))
 
@@ -528,14 +528,14 @@ after calling this function."
            ((and (= orig-tag-type 0) (= cur-tag-type 1))
             (when (evilmi-sdk-tags-matched-p level orig-tag-info cur-tag-info match-tags)
               (back-to-indentation)
-              (setq ideal-dest (1- (line-beginning-position)))
+              (setq dest (1- (line-beginning-position)))
               (setq found t)))
 
            ;; open (0) -> closed (2) found when level is zero, level--
            ((and (= orig-tag-type 0) (= cur-tag-type 2))
             (when (evilmi-sdk-tags-matched-p level orig-tag-info cur-tag-info match-tags)
               (goto-char (line-end-position))
-              (setq ideal-dest (line-end-position))
+              (setq dest (line-end-position))
               (setq found t))
             (setq level (1- level)))
 
@@ -553,14 +553,14 @@ after calling this function."
 
             (when (evilmi-sdk-tags-matched-p level orig-tag-info cur-tag-info match-tags)
               (back-to-indentation)
-              (setq ideal-dest (1- (line-beginning-position)))
+              (setq dest (1- (line-beginning-position)))
               (setq found t)))
 
            ;; mid (1) -> closed (2) found when level is zero, level --
            ((and (= orig-tag-type 1) (= cur-tag-type 2))
             (when (evilmi-sdk-tags-matched-p level orig-tag-info cur-tag-info match-tags)
               (goto-char (line-end-position))
-              (setq ideal-dest (line-end-position))
+              (setq dest (line-end-position))
               (setq found t))
             (setq level (1- level)))
 
@@ -579,7 +579,7 @@ after calling this function."
            ;; closed (2) -> open (0) found when level is zero, level--
            ((and (= orig-tag-type 2) (= cur-tag-type 0))
             (when (evilmi-sdk-tags-matched-p level orig-tag-info cur-tag-info match-tags)
-              (setq ideal-dest (line-beginning-position))
+              (setq dest (line-beginning-position))
               (back-to-indentation)
               (setq found t))
             (setq level (1- level)))
@@ -592,9 +592,9 @@ after calling this function."
         (setq found t)))
 
     (when evilmi-debug
-      (message "evilmi-sdk-jump was called. ideal-dest=%s" ideal-dest))
+      (message "evilmi-sdk-jump was called. dest=%s" dest))
 
-    ideal-dest))
+    dest))
 
 ;;;###autoload
 (defun evilmi-sdk-font-p (pos fonts)
