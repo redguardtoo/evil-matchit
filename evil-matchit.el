@@ -4,7 +4,7 @@
 
 ;; Author: Chen Bin <chenbin.sh@gmail.com>
 ;; URL: http://github.com/redguardtoo/evil-matchit
-;; Version: 5.0.3
+;; Version: 5.0.4
 ;; Keywords: matchit vim evil
 ;; Package-Requires: ((emacs "27.1"))
 ;;
@@ -237,6 +237,10 @@ If APPEND-P is t, new plugin rule is appended into existing rules."
   (evilmi-load-plugin-rules '(java-mode java-ts-mode perl-mode cperl-mode go-mode go-ts-mode)
                             '(simple))
 
+  ;; Rust
+  (evilmi-load-plugin-rules '(rust-mode rust-ts-mode)
+                            '(simple))
+
   ;; Javascript/Typescript
   (evilmi-load-plugin-rules '(js-mode
                               js-ts-mode
@@ -381,7 +385,7 @@ If IS-INNER is t, the region is inner text object."
 (defun evilmi-version()
   "Print version."
   (interactive)
-  (message "5.0.3"))
+  (message "5.0.4"))
 
 ;; initialize evilmi-plugins only once
 (evilmi-init-plugins)
