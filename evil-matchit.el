@@ -6,7 +6,7 @@
 ;; URL: http://github.com/redguardtoo/evil-matchit
 ;; Version: 5.0.4
 ;; Keywords: matchit vim evil
-;; Package-Requires: ((emacs "27.1"))
+;; Package-Requires: ((emacs "28.1"))
 ;;
 ;; This file is not part of GNU Emacs.
 
