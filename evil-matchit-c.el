@@ -10,7 +10,7 @@
 
 ;; This file is part of evil-matchit
 ;;
-;; evil-matchit is free software: you can redistribute it and/or
+;; This program is free software: you can redistribute it and/or
 ;; modify it under the terms of the GNU General Public License as published
 ;; by the Free Software Foundation, either version 3 of the License, or
 ;; (at your option) any later version.
@@ -47,9 +47,9 @@
   "Use INFO to jump NUM times."
   (let* ((old-pos (point))
          (new-pos (evilmi-sdk-jump info
-                               num
-                               evilmi-c-match-tags
-                               evilmi-c-extract-keyword-howtos))
+                                   num
+                                   evilmi-c-match-tags
+                                   evilmi-c-extract-keyword-howtos))
          (orig-tag (and info (nth 3 (cadr info)))))
 
     ;; Place cursor over last case of 'switch' statement and press %:
