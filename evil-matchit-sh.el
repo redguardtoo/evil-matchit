@@ -35,19 +35,20 @@
 (defvar evilmi-sh-match-tags
   '((("if") ("elif" "else") ("fi") "MONOGAMY")
     ("case" (";;") ("esac") "MONOGAMY")
-    (("for" "do" "while" "until") () ("done"))))
+    (("for" "while" "until" "select") () ("done"))))
 
 (defvar evilmi-sh-extract-keyword-howtos
   '(("^[ \t]*\\([a-z]+\\)\\( .*\\| *\\)$" 1)
-    ("^.*\\(;;\\) *$" 1)
-    ("^\\(\} *\\)" 1)))
+    ("^.*\\(;;\\) *$" 1)))
 
 ;;;###autoload
 (defun evilmi-sh-get-tag ()
+  "Get tag of shell script."
   (evilmi-sdk-get-tag evilmi-sh-match-tags evilmi-sh-extract-keyword-howtos))
 
 ;;;###autoload
 (defun evilmi-sh-jump (info num)
+  "Jump to the next tag using INFO and NUM."
   (evilmi-sdk-jump info num evilmi-sh-match-tags evilmi-sh-extract-keyword-howtos))
 
 (provide 'evil-matchit-sh)

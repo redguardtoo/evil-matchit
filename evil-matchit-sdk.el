@@ -390,7 +390,7 @@ If IS-FORWARD is t, jump forward; or else jump backward."
 
 ;;;###autoload
 (defun evilmi-sdk-get-tag-info (keyword match-tags)
-  "Return (row column is-function-exit-point keyword).
+  "Return (row column is-function-exit-point KEYWORD) with MATCH-TAGS.
 The row and column mark the position in `evilmi-mylang-match-tags'
 is-function-exit-point could be unknown status."
   (let* (rlt
