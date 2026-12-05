@@ -35,7 +35,7 @@
 (defvar evilmi-sh-match-tags
   '((("if") ("elif" "else") ("fi") "MONOGAMY")
     ("case" (";;") ("esac") "MONOGAMY")
-    (("for" "while" "until" "select") () ("done"))))
+    (("for" "while" "until" "select") () ("done") "MONOGAMY")))
 
 (defvar evilmi-sh-extract-keyword-howtos
   '(("^[ \t]*\\([a-z]+\\)\\( .*\\| *\\)$" 1)
